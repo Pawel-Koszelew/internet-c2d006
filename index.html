@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Internet">
+<meta name="theme-color" content="#0b0f14">
+<link rel="apple-touch-icon" href="ikona.png">
+<title>Internet</title>
+<style>
+  :root {
+    --tlo:#0b0f14; --karta:#131a22; --linia:#1f2a36; --tekst:#eef3f8; --szary:#7d8b99; --ciemny:#4a5664;
+    --akcent:#00c27a; --zolty:#f2b544; --czerwony:#ff5d6c; --pomarancz:#ff8a3d; --kolor:var(--akcent);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; color:var(--tekst); font:16px -apple-system,BlinkMacSystemFont,"SF Pro Text",Helvetica,sans-serif;
+         background:radial-gradient(120% 70% at 50% -10%, color-mix(in srgb, var(--kolor) 22%, transparent), transparent 60%), var(--tlo);
+         padding:max(22px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom)); transition:background .8s; }
+  main { max-width:460px; margin:0 auto; min-width:0; }
+  header { display:flex; align-items:center; justify-content:space-between; margin-bottom:40px; }
+  h1 { font-size:13px; letter-spacing:.16em; color:var(--szary); font-weight:600; margin:0; }
+  .kropka { width:8px; height:8px; border-radius:50%; background:var(--kolor); }
+  .s-ok .kropka { animation:puls 2s infinite; }
+
+  /* --- modem --- */
+  .scena { display:flex; justify-content:center; margin:4px 0 26px; }
+  .modem { position:relative; width:230px; height:170px; }
+  .fale { position:absolute; left:50%; top:4px; width:150px; height:80px; margin-left:-75px; }
+  .fale i { position:absolute; left:50%; bottom:0; border:4px solid var(--kolor); border-color:var(--kolor) transparent transparent transparent;
+            border-radius:50%; transform:translateX(-50%); opacity:.15; transition:border-color .8s; }
+  .fale i:nth-child(1) { width:44px; height:44px; bottom:-22px; }
+  .fale i:nth-child(2) { width:88px; height:88px; bottom:-44px; }
+  .fale i:nth-child(3) { width:132px; height:132px; bottom:-66px; }
+  .s-ok .fale i { animation:fala 2.4s ease-in-out infinite; }
+  .s-ok .fale i:nth-child(2) { animation-delay:.3s; } .s-ok .fale i:nth-child(3) { animation-delay:.6s; }
+  .s-brak .fale i { opacity:.08; }
+  .s-restart .fale i { animation:migaj 1.2s infinite; }
+  .antena { position:absolute; top:64px; width:7px; height:42px; border-radius:4px; background:linear-gradient(#c9d2db,#8e9aa7); }
+  .antena.l { left:46px; transform:rotate(-14deg); } .antena.p { right:46px; transform:rotate(14deg); }
+  .obudowa { position:absolute; left:0; right:0; bottom:10px; height:68px; border-radius:18px;
+             background:linear-gradient(160deg,#f4f7fa,#c9d2db); box-shadow:0 18px 40px #0008, inset 0 -6px 0 #aab5c0, inset 0 2px 0 #fff;
+             display:flex; align-items:center; justify-content:center; gap:18px; padding-bottom:4px; }
+  .obudowa::before, .obudowa::after { content:""; position:absolute; bottom:-7px; width:30px; height:9px; border-radius:0 0 6px 6px; background:#5d6976; }
+  .obudowa::before { left:26px; } .obudowa::after { right:26px; }
+  .dioda { display:flex; flex-direction:column; align-items:center; gap:5px; font:600 8px ui-monospace,Menlo,monospace; color:#5d6976; letter-spacing:.05em; }
+  .dioda b { width:10px; height:10px; border-radius:50%; background:#9aa6b2; transition:.4s; }
+  .s-ok .dioda b { background:var(--akcent); box-shadow:0 0 8px var(--akcent); }
+  .s-ok .dioda.ds b { animation:mrug 1.3s infinite; } .s-ok .dioda.us b { animation:mrug .9s infinite .2s; }
+  .s-restart .dioda b { background:var(--zolty); box-shadow:0 0 8px var(--zolty); animation:migaj .8s infinite; }
+  .s-restart .dioda.pwr b { animation:none; }
+  .s-brak .dioda b { background:#9aa6b2; box-shadow:none; }
+  .s-brak .dioda.pwr b { background:var(--pomarancz); box-shadow:0 0 8px var(--pomarancz); }
+
+  /* --- główny napis --- */
+  .czas { text-align:center; }
+  .duzy { font-size:52px; font-weight:700; letter-spacing:-.02em; line-height:1; font-variant-numeric:tabular-nums; }
+  .duzy small { font-size:.45em; font-weight:600; color:var(--szary); margin:0 .12em 0 .04em; }
+  .pod { color:var(--szary); margin-top:12px; font-size:15px; }
+  .pod b { color:var(--tekst); font-weight:600; }
+
+  /* --- karty --- */
+  h2 { font-size:12px; letter-spacing:.14em; color:var(--szary); font-weight:600; margin:40px 0 12px; text-transform:uppercase; }
+  .karta { background:var(--karta); border:1px solid var(--linia); border-radius:18px; padding:16px; }
+  .doba { display:grid; grid-template-columns:repeat(24,minmax(0,1fr)); gap:3px; align-items:end; height:56px; }
+  .doba i { border-radius:3px; height:100%; background:var(--ciemny); opacity:.5; }
+  .skala { display:flex; justify-content:space-between; color:var(--ciemny); font-size:11px; margin-top:7px; font-variant-numeric:tabular-nums; }
+  .c-A { background:var(--akcent) !important; opacity:1 !important; }
+  .c-9, .c-8, .c-7 { background:var(--zolty) !important; opacity:1 !important; }
+  .c-6, .c-5, .c-4, .c-3, .c-2, .c-1, .c-0 { background:var(--czerwony) !important; opacity:1 !important; }
+  .teraz-h { outline:1.5px solid var(--tekst); outline-offset:1px; }
+  .dni { display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 10px; align-items:center; }
+  .dni span { color:var(--szary); font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .pasek { display:grid; grid-template-columns:repeat(24,minmax(0,1fr)); gap:2px; height:14px; }
+  .pasek i { border-radius:2px; background:var(--ciemny); opacity:.35; }
+  .legenda { display:flex; gap:14px; justify-content:center; color:var(--szary); font-size:12px; margin-top:14px; flex-wrap:wrap; }
+  .legenda i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+  .w { display:flex; justify-content:space-between; gap:12px; padding:13px 0; color:var(--szary); font-size:15px; }
+  .w + .w { border-top:1px solid var(--linia); }
+  .w span { flex:none; }
+  .w b { color:var(--tekst); font-weight:600; text-align:right; min-width:0; }
+  .w .ok { color:var(--akcent); }
+  .inc { display:flex; gap:12px; align-items:center; padding:12px 0; }
+  .inc + .inc { border-top:1px solid var(--linia); }
+  .inc .ik { width:34px; height:34px; border-radius:11px; display:grid; place-items:center; flex:none; font-size:16px;
+             background:color-mix(in srgb, var(--k) 16%, transparent); color:var(--k); }
+  .inc .opis { flex:1; min-width:0; }
+  .inc .opis b { display:block; font-size:15px; font-weight:600; }
+  .inc .opis span { color:var(--szary); font-size:13px; }
+  .inc .dl { font-weight:700; font-variant-numeric:tabular-nums; color:var(--tekst); }
+  .pusto { color:var(--szary); text-align:center; padding:14px 0; font-size:14px; }
+  .stopka { color:var(--ciemny); font-size:12px; text-align:center; margin-top:30px; line-height:1.6; }
+
+  @keyframes puls { 0% { box-shadow:0 0 0 0 color-mix(in srgb, var(--kolor) 70%, transparent); } 70% { box-shadow:0 0 0 10px transparent; } 100% { box-shadow:0 0 0 0 transparent; } }
+  @keyframes fala { 0%,100% { opacity:.15; } 40% { opacity:1; } }
+  @keyframes mrug { 0%,100% { opacity:1; } 50% { opacity:.25; } }
+  @keyframes migaj { 0%,100% { opacity:1; } 50% { opacity:.2; } }
+</style>
+</head>
+<body>
+<main id="app" class="s-ok">
+  <header><h1>INTERNET · DOM</h1><div class="kropka"></div></header>
+  <div class="scena">
+    <div class="modem">
+      <div class="fale"><i></i><i></i><i></i></div>
+      <div class="antena l"></div><div class="antena p"></div>
+      <div class="obudowa">
+        <div class="dioda pwr"><b></b>PWR</div><div class="dioda ds"><b></b>DS</div>
+        <div class="dioda us"><b></b>US</div><div class="dioda on"><b></b>ONLINE</div>
+      </div>
+    </div>
+  </div>
+  <div class="czas"><div class="duzy" id="duzy">…</div><div class="pod" id="pod"></div></div>
+
+  <h2>Ostatnie 24 godziny</h2>
+  <div class="karta"><div class="doba" id="doba"></div><div class="skala" id="skala"></div></div>
+
+  <h2>Przerwy</h2>
+  <div class="karta" id="incydenty"></div>
+
+  <h2>14 dni</h2>
+  <div class="karta"><div class="dni" id="dni"></div>
+    <div class="legenda"><span><i class="c-A"></i>był cały czas</span><span><i class="c-9"></i>krótka przerwa</span>
+      <span><i class="c-0"></i>długa przerwa</span><span><i style="background:var(--ciemny);opacity:.35"></i>brak danych</span></div></div>
+
+  <h2>Podsumowanie</h2>
+  <div class="karta" id="wiersze" style="padding:2px 16px"></div>
+  <div class="stopka" id="stopka"></div>
+</main>
+<script>
+// Stan i logi wysyła gniazdko Shelly modemu (skrypt watchdog.js) na temat ntfy bez powiadomień (co 30 min i po przerwie);
+// strona czyta ostatnią wiadomość. Podgląd: ?demo=ok | restart | brak
+const TEMAT = "internet-stan-7d8a851103399d00";
+let s = null;
+const $ = id => document.getElementById(id);
+const TZ = { timeZone: "Europe/Warsaw" };
+const hm = ts => new Date(ts * 1000).toLocaleTimeString("pl-PL", { ...TZ, hour: "2-digit", minute: "2-digit" });
+const dzienTxt = ts => { const d = new Date(ts * 1000), k = x => x.toLocaleDateString("pl-PL", TZ);
+  if (k(d) === k(new Date())) return "dziś"; if (k(d) === k(new Date(Date.now() - 864e5))) return "wczoraj";
+  return d.toLocaleDateString("pl-PL", { ...TZ, weekday: "short", day: "numeric", month: "short" }); };
+const kiedy = ts => dzienTxt(ts) + ", " + hm(ts);
+const dlugo = s => s < 90 ? Math.round(s) + " s" : s < 5400 ? Math.round(s / 60) + " min" :
+  s < 172800 ? Math.floor(s / 3600) + " h " + Math.round(s % 3600 / 60) + " min" : Math.floor(s / 86400) + " dni " + Math.floor(s % 86400 / 3600) + " h";
+const dlugoHtml = s => { if (s < 3600) return Math.max(1, Math.round(s / 60)) + "<small>min</small>";
+  if (s < 172800) return Math.floor(s / 3600) + "<small>h</small>" + String(Math.floor(s % 3600 / 60)).padStart(2, "0") + "<small>m</small>";
+  return Math.floor(s / 86400) + "<small>d</small>" + Math.floor(s % 86400 / 3600) + "<small>h</small>"; };
+const kluczDnia = d => d.toLocaleDateString("sv-SE", TZ).replaceAll("-", "");   // RRRRMMDD w czasie polskim
+const godzinaTeraz = () => parseInt(new Date().toLocaleTimeString("pl-PL", { ...TZ, hour: "2-digit", hour12: false }));
+const proc = c => c === "A" ? 100 : c >= "0" && c <= "9" ? +c * 10 + 5 : null;
+
+function demo(rodzaj) {
+  const t = Math.floor(Date.now() / 1000), dni = {};
+  for (let i = 0; i < 14; i++) { const d = kluczDnia(new Date(Date.now() - i * 864e5));
+    dni[d] = "A".repeat(24).split("").map((c, h) => (i === 0 && h > godzinaTeraz()) ? "." : (i === 3 && h === 14) ? "8" : (i === 9 && h === 2) ? "4" : c).join(""); }
+  const D = 86400, inc = [[t - 9 * D - 3600 * 5, t - 9 * D - 3600 * 5 + 1860, 2], [t - 3 * D - 3600 * 9, t - 3 * D - 3600 * 9 + 290, 1],
+               [t - D - 3600 * 2, t - D - 3600 * 2 + 55, 0]];
+  return { ok:   { ts: t - 600, stan: "ok", ok_od: inc[2][1], start: t - 14 * D, dni, inc, teraz: null, wyniki: [1, 1, 1], restarty: 0 },
+           restart: { ts: t - 60, stan: "czekam", ok_od: inc[2][1], start: t - 14 * D, dni, inc, teraz: [t - 240, 0, 1], wyniki: [0, 0, 0], restarty: 1 },
+           brak: { ts: t - 3 * 3600, stan: "ok", ok_od: inc[2][1], start: t - 14 * D, dni, inc, teraz: null, wyniki: [1, 1, 1], restarty: 0 } }[rodzaj];
+}
+
+async function pobierz() {
+  const d = new URLSearchParams(location.search).get("demo");
+  if (d !== null) { s = demo(d); rysuj(); return; }
+  try {
+    const r = await fetch(`https://ntfy.sh/${TEMAT}/json?poll=1&since=latest`, { cache: "no-store" });
+    const linie = (await r.text()).trim().split("\n").filter(Boolean);
+    s = linie.length ? JSON.parse(JSON.parse(linie[linie.length - 1]).message) : null;
+    $("stopka").dataset.blad = "";
+  } catch (e) { $("stopka").dataset.blad = "Brak połączenia z serwerem — ponawiam…"; }
+  rysuj();
+}
+
+function rysuj() {
+  const teraz = Date.now() / 1000, app = $("app");
+  let klasa = "s-ok", kolor = "var(--akcent)", duzy = "…", pod = "";
+  const swiezy = s && teraz - s.ts < 75 * 60;   // gniazdko publikuje co 30 min
+  if (!s) { klasa = "s-brak"; kolor = "var(--szary)"; duzy = "?"; pod = "czekam na pierwszy sygnał z gniazdka"; }
+  else if (!swiezy) {
+    klasa = "s-brak"; kolor = "var(--pomarancz)"; duzy = "Cisza";
+    pod = `brak sygnału z domu od <b>${kiedy(s.ts)}</b><br>internet albo prąd w domu — watchdog zrestartuje modem sam`;
+  } else if (s.teraz || s.stan === "restart" || s.stan === "czekam" || s.stan === "podejrzenie") {
+    klasa = "s-restart"; kolor = "var(--zolty)"; duzy = "Wraca…";
+    pod = s.teraz && s.teraz[2] ? `modem zrestartowany · przerwa od <b>${hm(s.teraz[0])}</b>` : "chwilowy brak odpowiedzi · sprawdzam";
+  } else {
+    const od = s.ok_od || s.start;
+    duzy = dlugoHtml(teraz - od);
+    pod = `bez przerwy od <b>${kiedy(od)}</b>`;
+  }
+  app.className = klasa;
+  document.documentElement.style.setProperty("--kolor", kolor);
+  $("duzy").innerHTML = duzy; $("pod").innerHTML = pod;
+
+  // ostatnie 24 h: godziny od (teraz − 23 h) do teraz
+  const dni = s ? s.dni || {} : {}, kom = [], etyk = [];
+  for (let i = 23; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 3600e3), k = kluczDnia(d);
+    const h = parseInt(d.toLocaleTimeString("pl-PL", { ...TZ, hour: "2-digit", hour12: false }));
+    const c = (dni[k] || "")[h] || ".", p = proc(c);
+    kom.push(`<i class="${c !== "." ? "c-" + c : ""}${i === 0 ? " teraz-h" : ""}" style="height:${p === null ? 30 : Math.max(18, p)}%"
+      title="${String(h).padStart(2, "0")}:00 · ${p === null ? "brak danych" : c === "A" ? "internet cały czas" : "≈" + p + "% czasu"}"></i>`);
+    if (i % 6 === 0) etyk.push(String(h).padStart(2, "0") + ":00");
+  }
+  $("doba").innerHTML = kom.join(""); $("skala").innerHTML = etyk.map(x => `<span>${x}</span>`).join("");
+
+  // 14 dni
+  const wiersze = [];
+  for (let i = 0; i < 14; i++) {
+    const d = new Date(Date.now() - i * 864e5), k = kluczDnia(d), z = dni[k] || "";
+    const et = i === 0 ? "dziś" : i === 1 ? "wczoraj" : d.toLocaleDateString("pl-PL", { ...TZ, weekday: "short", day: "numeric", month: "numeric" });
+    wiersze.push(`<span>${et}</span><div class="pasek">${Array.from({ length: 24 }, (_, h) => { const c = z[h] || ".";
+      return `<i class="${c !== "." ? "c-" + c : ""}"></i>`; }).join("")}</div>`);
+  }
+  $("dni").innerHTML = wiersze.join("");
+
+  // przerwy
+  const inc = s ? [...(s.inc || [])].reverse() : [];
+  $("incydenty").innerHTML = inc.length ? inc.map(x => {
+    const r = x[2], k = r ? "var(--zolty)" : "var(--szary)";
+    return `<div class="inc" style="--k:${k}"><div class="ik">${r ? "↻" : "·"}</div><div class="opis"><b>${kiedy(x[0])}</b>
+      <span>${r ? "restart modemu" + (r > 1 ? " ×" + r : "") + " · wrócił " + hm(x[1]) : "wrócił sam · bez restartu"}</span></div>
+      <div class="dl">${dlugo(x[1] - x[0])}</div></div>`; }).join("")
+    : `<div class="pusto">Żadnych przerw ${s && s.start ? "od " + kiedy(s.start) : ""} ✓</div>`;
+
+  // podsumowanie: dostępność
+  const dost = n => { let suma = 0, ile = 0; for (let i = 0; i < n * 24; i++) {
+    const d = new Date(Date.now() - i * 3600e3), c = (dni[kluczDnia(d)] || "")[parseInt(d.toLocaleTimeString("pl-PL", { ...TZ, hour: "2-digit", hour12: false }))];
+    const p = proc(c || "."); if (p !== null) { suma += p; ile++; } } return ile ? (suma / ile).toFixed(suma / ile >= 99.95 ? 0 : 1).replace(".", ",") + "%" : "—"; };
+  const r30 = (s && s.inc || []).reduce((a, x) => a + x[2], 0);
+  const w = [["Dostępność 24 h", dost(1)], ["Dostępność 7 dni", dost(7)], ["Dostępność 14 dni", dost(14)],
+             ["Restarty modemu", r30 ? r30 + "×" : "żadnych"],
+             ["Sprawdzanie", s && s.wyniki ? s.wyniki.map((x, i) => `<span style="color:var(--${x ? "akcent" : "czerwony"})">●</span> ` + ["Cloudflare", "Google", "Apple"][i]).join("&nbsp; ") : "—"]];
+  $("wiersze").innerHTML = w.map(x => `<div class="w"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+  $("stopka").innerHTML = ($("stopka").dataset.blad || (s ? `Ostatni sygnał z gniazdka ${kiedy(s.ts)}` : "")) +
+    "<br>Watchdog sprawdza co 30 s trzy niezależne strony · restart modemu po ~2 min ciszy";
+}
+
+pobierz();
+setInterval(pobierz, 60000);
+setInterval(rysuj, 20000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) pobierz(); });
+</script>
+</body>
+</html>
