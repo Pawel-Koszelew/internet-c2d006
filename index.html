@@ -234,7 +234,7 @@ function rysuj() {
              ["Sprawdzanie", s && s.wyniki ? s.wyniki.map((x, i) => `<span style="color:var(--${x ? "akcent" : "czerwony"})">●</span> ` + ["Cloudflare", "Google", "Apple"][i]).join("&nbsp; ") : "—"]];
   $("wiersze").innerHTML = w.map(x => `<div class="w"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
   $("stopka").innerHTML = ($("stopka").dataset.blad || (s ? `Ostatni sygnał z gniazdka ${kiedy(s.ts)}` : "")) +
-    "<br>Watchdog sprawdza co 30 s trzy niezależne strony · restart modemu po ~2 min ciszy";
+    "<br>Watchdog sprawdza co 10 s trzy niezależne strony · restart modemu po ~30–45 s ciszy";
 }
 
 pobierz();
