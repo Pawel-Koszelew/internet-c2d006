@@ -220,7 +220,7 @@ function rysuj() {
   $("incydenty").innerHTML = inc.length ? inc.map(x => {
     const r = x[2], k = r ? "var(--zolty)" : "var(--szary)";
     return `<div class="inc" style="--k:${k}"><div class="ik">${r ? "↻" : "·"}</div><div class="opis"><b>${kiedy(x[0])}</b>
-      <span>${r ? "restart modemu" + (r > 1 ? " ×" + r : "") + " · wrócił " + hm(x[1]) : "wrócił sam · bez restartu"}</span></div>
+      <span>${r ? "restart modemu" + (r > 1 ? " ×" + r : "") + " · wrócił " + hm(x[1]) : "wrócił sam · bez restartu"}${x[3] ? " · TEST" : ""}</span></div>
       <div class="dl">${dlugo(x[1] - x[0])}</div></div>`; }).join("")
     : `<div class="pusto">Żadnych przerw ${s && s.start ? "od " + kiedy(s.start) : ""} ✓</div>`;
 
