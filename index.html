@@ -82,6 +82,15 @@
   .w span { flex:none; }
   .w b { color:var(--tekst); font-weight:600; text-align:right; min-width:0; }
   .w .ok { color:var(--akcent); }
+  .w.blok { flex-direction:column; gap:10px; }
+  .cele { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .cel { display:flex; align-items:center; justify-content:center; gap:7px; padding:10px 4px; border-radius:12px;
+         background:color-mix(in srgb, var(--k) 9%, var(--tlo)); border:1px solid color-mix(in srgb, var(--k) 28%, transparent);
+         color:var(--tekst); font-size:12.5px; font-weight:600; white-space:nowrap; min-width:0; }
+  .cel .lg { position:relative; width:17px; height:17px; flex:none; }
+  .cel svg { width:17px; height:17px; display:block; }
+  .cel .st { position:absolute; right:-3px; bottom:-2px; width:7px; height:7px; border-radius:50%; background:var(--k);
+             box-shadow:0 0 0 2px color-mix(in srgb, var(--k) 9%, var(--tlo)); }
   .inc { display:flex; gap:12px; align-items:center; padding:12px 0; }
   .inc + .inc { border-top:1px solid var(--linia); }
   .inc .ik { width:34px; height:34px; border-radius:11px; display:grid; place-items:center; flex:none; font-size:16px;
@@ -231,11 +240,18 @@ function rysuj() {
   const r30 = (s && s.inc || []).reduce((a, x) => a + x[2], 0);
   const w = [["Dostępność 24 h", dost(1)], ["Dostępność 7 dni", dost(7)], ["Dostępność 14 dni", dost(14)],
              ["Restarty modemu", r30 ? r30 + "×" : "żadnych"],
-             ["Sprawdzanie", s && s.wyniki ? s.wyniki.map((x, i) => `<span style="color:var(--${x ? "akcent" : "czerwony"})">●</span> ` + ["Cloudflare", "Google", "Apple"][i]).join("&nbsp; ") : "—"]];
-  $("wiersze").innerHTML = w.map(x => `<div class="w"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
+             ["Sprawdzanie", s && s.wyniki ? `<div class="cele">` + s.wyniki.map((x, i) =>
+               `<div class="cel" style="--k:var(--${x ? "akcent" : "czerwony"})"><span class="lg">${LOGO[i]}<i class="st"></i></span><span>${["Cloudflare", "Google", "Apple"][i]}</span></div>`).join("") + `</div>` : "—", 1]];
+  $("wiersze").innerHTML = w.map(x => x[2] ? `<div class="w blok"><span>${x[0]}</span>${x[1]}</div>`
+                                            : `<div class="w"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("");
   $("stopka").innerHTML = ($("stopka").dataset.blad || (s ? `Ostatni sygnał z gniazdka ${kiedy(s.ts)}` : "")) +
     "<br>Watchdog sprawdza co 10 s trzy niezależne strony · restart modemu po ~30–45 s ciszy";
 }
+
+const LOGO = [
+  `<svg viewBox="0 0 24 24"><circle cx="15" cy="12.6" r="4.9" fill="#F38020"/><circle cx="8.6" cy="14.2" r="3.3" fill="#F38020"/><circle cx="19.6" cy="15.4" r="2.3" fill="#FBAD41"/><rect x="4.3" y="14.2" width="16.2" height="3.5" rx="1.75" fill="#F38020"/></svg>`,
+  `<svg viewBox="0 0 24 24" fill="none" stroke-width="3.4"><path d="M17.36 7.5A7 7 0 0 0 5.66 9.04" stroke="#EA4335"/><path d="M5.66 9.04A7 7 0 0 0 5.66 14.96" stroke="#FBBC05"/><path d="M5.66 14.96A7 7 0 0 0 17.36 16.5" stroke="#34A853"/><path d="M17.36 16.5A7 7 0 0 0 19 12H12" stroke="#4285F4"/></svg>`,
+  `<svg viewBox="0 0 24 24"><defs><mask id="ugryz"><rect width="24" height="24" fill="#fff"/><circle cx="19.6" cy="10.6" r="2.6" fill="#000"/></mask></defs><path mask="url(#ugryz)" fill="#eef3f8" d="M12 7.6C10.4 6.3 5.8 6.4 5.8 11.6c0 4 2.6 8.2 4.2 8.2 1 0 1.2-.5 2-.5s1 .5 2 .5c1.6 0 4.2-4.2 4.2-8.2 0-5.2-4.6-5.3-6.2-4z"/><path fill="#eef3f8" d="M12.2 6.4c0-1.8 1.3-3.2 3.1-3.4 0 1.8-1.3 3.2-3.1 3.4z"/></svg>`];
 
 pobierz();
 setInterval(pobierz, 60000);
