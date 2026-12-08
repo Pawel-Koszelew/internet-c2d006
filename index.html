@@ -83,14 +83,14 @@
   .w b { color:var(--tekst); font-weight:600; text-align:right; min-width:0; }
   .w .ok { color:var(--akcent); }
   .w.blok { flex-direction:column; gap:10px; }
-  .cele { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
-  .cel { display:flex; align-items:center; justify-content:center; gap:7px; padding:10px 4px; border-radius:12px;
-         background:color-mix(in srgb, var(--k) 9%, var(--tlo)); border:1px solid color-mix(in srgb, var(--k) 28%, transparent);
-         color:var(--tekst); font-size:12.5px; font-weight:600; white-space:nowrap; min-width:0; }
-  .cel .lg { position:relative; width:17px; height:17px; flex:none; }
-  .cel svg { width:17px; height:17px; display:block; }
-  .cel .st { position:absolute; right:-3px; bottom:-2px; width:7px; height:7px; border-radius:50%; background:var(--k);
-             box-shadow:0 0 0 2px color-mix(in srgb, var(--k) 9%, var(--tlo)); }
+  .cele { display:flex; gap:6px; flex-wrap:nowrap; }
+  .cel { display:inline-flex; align-items:center; gap:5px; padding:4px 9px 4px 7px; border-radius:999px;
+         background:color-mix(in srgb, var(--k) 8%, var(--tlo)); border:1px solid color-mix(in srgb, var(--k) 25%, transparent);
+         color:var(--tekst); font-size:12px; font-weight:500; white-space:nowrap; }
+  .cel .lg { position:relative; width:13px; height:13px; flex:none; }
+  .cel svg { width:13px; height:13px; display:block; }
+  .cel .st { position:absolute; right:-2px; bottom:-2px; width:5px; height:5px; border-radius:50%; background:var(--k);
+             box-shadow:0 0 0 1.5px color-mix(in srgb, var(--k) 8%, var(--tlo)); }
   .inc { display:flex; gap:12px; align-items:center; padding:12px 0; }
   .inc + .inc { border-top:1px solid var(--linia); }
   .inc .ik { width:34px; height:34px; border-radius:11px; display:grid; place-items:center; flex:none; font-size:16px;
